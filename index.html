@@ -1,0 +1,829 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jean-Michel Basquiat - Homenaje editorial</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,400,0,0" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#fbfbfa; /* fondo claro */
+      --paper:#ffffff;
+      --text:#0b0b0b;
+      --muted:#6b6b6b;
+      --accent-red:#d92b2b;
+      --accent-yellow:#f2c94c;
+      --accent-blue:#2b7bd9;
+      --gap:28px;
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background:var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.55;
+    }
+
+    .container{max-width:var(--max-width);margin:0 auto;padding:48px 24px}
+
+    /* Cabecera editorial */
+    header.header{display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:start;margin-bottom:40px}
+    @media(max-width:900px){ header.header{grid-template-columns:1fr;} header .hero-image{order:-1} }
+    .site-title{margin:0 0 8px;font-size:28px;font-weight:800;letter-spacing:-0.02em}
+    .site-sub{margin:0;color:var(--muted);font-weight:400}
+
+    .header-carousel{
+      grid-column:1 / -1;
+      width:100vw;
+      height:clamp(96px,18vh,20vh);
+      max-height:20vh;
+      margin-left:calc(50% - 50vw);
+      overflow:hidden;
+      background:#111;
+      border-block:1px solid rgba(11,11,11,0.08);
+    }
+    .carousel-track{
+      height:100%;
+      display:flex;
+      width:max-content;
+      will-change:transform;
+      animation:carousel-scroll 48s linear infinite;
+    }
+    .carousel-slide{
+      flex:0 0 auto;
+      width:clamp(180px,26vw,420px);
+      height:100%;
+      margin:0;
+      overflow:hidden;
+      background:#111;
+    }
+    .carousel-slide img{
+      width:100%;
+      height:100%;
+      display:block;
+      object-fit:cover;
+      filter:grayscale(1);
+      animation:carousel-color 9s ease-in-out infinite;
+    }
+    .carousel-slide:nth-child(3n + 1) img{animation-delay:-1.5s}
+    .carousel-slide:nth-child(3n + 2) img{animation-delay:-3s}
+    .carousel-slide:nth-child(3n + 3) img{animation-delay:-4.5s}
+
+    @keyframes carousel-scroll{
+      from{transform:translateX(0)}
+      to{transform:translateX(-50%)}
+    }
+    @keyframes carousel-color{
+      0%,100%{filter:grayscale(1)}
+      45%,55%{filter:grayscale(0)}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .carousel-track,
+      .carousel-slide img{animation:none}
+    }
+
+    .hero-image{background:var(--paper);border:1px solid rgba(11,11,11,0.06);box-shadow:0 8px 20px rgba(18,18,18,0.04);height:320px;display:flex;align-items:center;justify-content:center}
+    .hero-image img{max-width:100%;max-height:100%;object-fit:contain}
+
+    nav.simple{display:flex;gap:18px;margin-bottom:36px}
+    nav.simple a{color:var(--text);text-decoration:none;font-weight:600}
+
+    /* Grid editorial para obras */
+    .gallery{display:grid;gap:20px;grid-template-columns:repeat(1,1fr)}
+    @media(min-width:600px){.gallery{grid-template-columns:repeat(2,1fr)}}
+    @media(min-width:900px){.gallery{grid-template-columns:repeat(3,1fr)}}
+    @media(min-width:1200px){.gallery{grid-template-columns:repeat(4,1fr)}}
+
+    .card{background:var(--paper);border:1px solid rgba(11,11,11,0.06);padding:8px;display:flex;flex-direction:column}
+    .card button{appearance:none;border:0;background:transparent;padding:0;text-align:left;font:inherit;color:inherit;cursor:zoom-in}
+    .thumb{width:100%;aspect-ratio:4/5;overflow:hidden;background:#f5f5f5}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .caption{font-weight:600;margin-top:10px;font-size:0.95rem}
+    .caption small{display:block;color:var(--muted);font-weight:400;margin-top:6px}
+    .caption .tag{display:inline-block;margin-top:8px;color:var(--accent-red);font-size:0.78rem;text-transform:uppercase;letter-spacing:0.04em}
+
+    .film{margin-top:36px}
+    .film-frame{position:relative;aspect-ratio:16/9;background:#111;overflow:hidden;border:1px solid rgba(11,11,11,0.08)}
+    .film-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .film-link{display:inline-block;margin-top:12px;color:var(--text);font-weight:600}
+    .material-symbols-outlined{font-size:1em;line-height:1;vertical-align:-0.16em}
+
+    .exhibitions{margin-top:36px}
+    .exhibition-grid{display:grid;gap:16px;grid-template-columns:repeat(1,1fr)}
+    @media(min-width:760px){.exhibition-grid{grid-template-columns:repeat(2,1fr)}}
+    .exhibition-card{background:var(--paper);border:1px solid rgba(11,11,11,0.08);padding:18px}
+    .exhibition-card h4{margin:0 0 6px;font-size:17px}
+    .exhibition-card p{margin:0 0 12px;color:var(--muted)}
+    .exhibition-meta{display:block;margin-bottom:12px;color:var(--text);font-weight:600;font-size:0.92rem}
+    .exhibition-actions{display:flex;gap:10px;flex-wrap:wrap}
+    .exhibition-actions a{display:inline-flex;align-items:center;min-height:36px;padding:7px 10px;border:1px solid rgba(11,11,11,0.16);color:var(--text);text-decoration:none;font-weight:600;font-size:0.88rem}
+    .exhibition-actions a.primary{background:var(--text);color:var(--paper);border-color:var(--text)}
+    .resource-grid{display:grid;gap:14px;grid-template-columns:repeat(1,1fr);margin-top:18px}
+    @media(min-width:760px){.resource-grid{grid-template-columns:repeat(2,1fr)}}
+    .resource-card{background:var(--paper);border:1px solid rgba(11,11,11,0.08);padding:16px}
+    .resource-card h4{margin:0 0 6px;font-size:16px}
+    .resource-card p{margin:0 0 12px;color:var(--muted)}
+    .resource-card a{display:inline-flex;align-items:center;gap:4px;color:var(--text);font-weight:700;text-decoration:none}
+    .resource-card a:hover{text-decoration:underline}
+
+    /* Sobre el artista */
+    .about{margin-top:36px;padding:28px;background:linear-gradient(180deg,rgba(0,0,0,0.02),transparent);border-radius:6px}
+    .about h3{margin:0 0 8px;font-size:18px}
+    .about h4{margin:28px 0 10px;font-size:18px}
+    .about p{max-width:78ch;text-align:justify}
+    .about a{color:var(--text);font-weight:700}
+    .source-links{margin:14px 0 24px;padding:12px 14px;background:rgba(255,255,255,0.72);border-left:4px solid var(--accent-red);color:var(--muted)}
+    .bio-text{position:relative;overflow:hidden;transition:max-height 260ms ease}
+    .bio-text.is-collapsed{max-height:10.2em}
+    .bio-text.is-collapsed::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4.2em;background:linear-gradient(180deg,rgba(251,251,250,0),var(--bg))}
+    .bio-text.is-expanded{max-height:none}
+    .bio-toggle{margin-top:14px;display:inline-flex;align-items:center;gap:8px;min-height:40px;border:1px solid rgba(11,11,11,0.18);background:var(--text);color:var(--paper);padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}
+    .bio-toggle:hover{background:var(--accent-red);border-color:var(--accent-red)}
+
+    /* Modal sencillo */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.7);z-index:80;padding:24px}
+    .modal.open{display:flex}
+    .modal-content{width:min(1120px,100%);max-height:92vh;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,0.75fr);background:var(--paper);box-shadow:0 12px 40px rgba(0,0,0,0.6);overflow:auto}
+    .modal-media{margin:0;background:#111;display:flex;align-items:center;justify-content:center;min-height:320px}
+    .modal img{max-width:100%;max-height:86vh;object-fit:contain}
+    .modal-info{padding:24px}
+    .modal-info h3{margin:0 0 6px;font-size:20px}
+    .modal-info .meta{margin:0 0 16px;color:var(--muted);font-weight:600}
+    .modal-info p{margin:0 0 12px}
+    .modal-info a{color:var(--text);font-weight:600}
+    @media(max-width:760px){
+      .modal{padding:12px}
+      .modal-content{grid-template-columns:1fr}
+      .modal-media{min-height:220px}
+    }
+
+    footer{margin:72px 0 24px;color:var(--muted);font-size:0.9rem;text-align:center}
+    .video-cover{
+      position:relative;
+      width:100vw;
+      min-height:clamp(360px,72vh,720px);
+      margin:0 0 42px calc(50% - 50vw);
+      overflow:hidden;
+      background:#0b0b0b;
+      color:#fff;
+      isolation:isolate;
+    }
+    .video-strip{position:absolute;inset:-8vh 0;display:grid;grid-template-columns:repeat(6,minmax(180px,1fr));grid-auto-rows:34vh;gap:8px;opacity:0.9;transform:scale(1.05);animation:museum-video-drift 18s linear infinite}
+    .video-strip.paused{animation-play-state:paused}
+    .video-strip img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.22) saturate(0.85);animation:museum-video-color 6s steps(1,end) infinite}
+    .video-strip img:nth-child(4n+1){animation-delay:-1s}
+    .video-strip img:nth-child(4n+2){animation-delay:-2.5s}
+    .video-strip img:nth-child(4n+3){animation-delay:-4s}
+    .video-cover::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0.82),rgba(0,0,0,0.18) 58%,rgba(0,0,0,0.62));z-index:1}
+    .video-cover::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,0.08) 0 1px,transparent 1px 5px);mix-blend-mode:overlay;pointer-events:none;z-index:2}
+    .video-copy{position:relative;z-index:3;max-width:760px;padding:clamp(42px,9vw,104px) 24px;margin:0 auto;transform:translateX(min(-11vw,-96px))}
+    .video-kicker{margin:0 0 14px;font-size:0.78rem;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent-yellow)}
+    .video-copy h2{margin:0;font-size:clamp(42px,9vw,118px);line-height:0.88;font-weight:800;letter-spacing:0;text-transform:uppercase}
+    .video-copy p{max-width:58ch;margin:24px 0 0;font-size:clamp(1rem,1.7vw,1.24rem);color:rgba(255,255,255,0.84)}
+    .video-control{margin-top:28px;display:inline-flex;align-items:center;gap:8px;min-height:42px;border:1px solid rgba(255,255,255,0.55);background:rgba(0,0,0,0.34);color:#fff;padding:8px 12px;font:inherit;font-weight:700;cursor:pointer}
+    .video-control:hover{background:#fff;color:#0b0b0b}
+    .floating-video{
+      position:fixed;
+      top:5%;
+      right:5%;
+      width:200px;
+      height:200px;
+      z-index:70;
+      overflow:hidden;
+      background:#111;
+      border:2px solid #fff;
+      box-shadow:0 10px 30px rgba(0,0,0,0.34);
+    }
+    .floating-video iframe{width:100%;height:100%;display:block;border:0}
+    .floating-video:fullscreen{width:100vw;height:100vh;border:0;box-shadow:none}
+    .local-audio-toggle{
+      position:fixed;
+      top:5%;
+      left:5%;
+      z-index:75;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      min-height:42px;
+      border:2px solid #fff;
+      background:#0b0b0b;
+      color:#fff;
+      padding:8px 12px;
+      font:inherit;
+      font-weight:800;
+      cursor:pointer;
+      box-shadow:0 10px 30px rgba(0,0,0,0.34);
+    }
+    .local-audio-toggle:hover{background:var(--accent-red)}
+    @keyframes museum-video-drift{0%{transform:translate3d(0,0,0) scale(1.05)}100%{transform:translate3d(-33.333%,0,0) scale(1.05)}}
+    @keyframes museum-video-color{0%,100%{filter:grayscale(1) contrast(1.22) saturate(0.85)}33%{filter:grayscale(0) contrast(1.18) saturate(1.45) hue-rotate(-14deg)}66%{filter:grayscale(0.15) contrast(1.34) saturate(1.2) hue-rotate(22deg)}}
+    @media(max-width:760px){.video-cover{min-height:560px}.video-strip{grid-template-columns:repeat(4,minmax(150px,1fr));grid-auto-rows:28vh}.video-copy{transform:none;padding:52px 24px}}
+    @media(prefers-reduced-motion:reduce){.video-strip,.video-strip img{animation:none}}
+
+    body.has-custom-cursor,
+    body.has-custom-cursor a,
+    body.has-custom-cursor button{cursor:none}
+    .basquiat-cursor{position:fixed;left:0;top:0;width:54px;height:54px;border:2px solid #fff;border-radius:50%;background:#111 url('Basquiat 4.jpg') center 22% / cover no-repeat;box-shadow:0 0 0 2px #0b0b0b,0 8px 22px rgba(0,0,0,0.28);pointer-events:none;transform:translate(-50%,-50%) scale(0);transition:transform 120ms ease,opacity 120ms ease;opacity:0;z-index:9999;mix-blend-mode:normal}
+    body.has-custom-cursor .basquiat-cursor.is-visible{opacity:1;transform:translate(-50%,-50%) scale(1)}
+    body.has-custom-cursor .basquiat-cursor.is-active{transform:translate(-50%,-50%) scale(0.82)}
+
+    @media(max-width:900px){
+      body{overflow-x:hidden}
+      .container{padding:34px 18px}
+      nav.simple{flex-wrap:wrap;gap:10px;margin-bottom:28px;padding-top:48px}
+      nav.simple a{display:inline-flex;align-items:center;min-height:36px;padding:6px 8px;border:1px solid rgba(11,11,11,0.1);font-size:0.94rem}
+      header.header{gap:24px;margin-bottom:32px}
+      .hero-image{height:auto;min-height:220px;aspect-ratio:4/3}
+      .header-carousel{height:clamp(86px,16vh,150px)}
+      .carousel-slide{width:clamp(150px,36vw,300px)}
+      .video-copy{transform:none;max-width:680px}
+      .floating-video{width:clamp(130px,22vw,180px);height:clamp(130px,22vw,180px);top:4%;right:4%}
+      .local-audio-toggle{top:4%;left:4%}
+      .about p{max-width:100%}
+    }
+
+    @media(max-width:760px){
+      .container{padding:28px 14px}
+      nav.simple{padding-top:58px}
+      .video-cover{min-height:calc(100svh - 28px);margin-bottom:34px}
+      .video-strip{grid-template-columns:repeat(3,minmax(120px,1fr));grid-auto-rows:24vh;gap:6px}
+      .video-cover::before{background:linear-gradient(180deg,rgba(0,0,0,0.8),rgba(0,0,0,0.32) 52%,rgba(0,0,0,0.72))}
+      .video-copy{padding:112px 18px 42px}
+      .video-copy h2{font-size:clamp(38px,13vw,72px);line-height:0.92}
+      .video-copy p{font-size:1rem}
+      .video-control{width:100%;justify-content:center}
+      .gallery{gap:14px}
+      .about{padding:20px 16px}
+      .bio-text.is-collapsed{max-height:13.5em}
+      .bio-toggle{width:100%;justify-content:center}
+      .source-links{text-align:left}
+      .exhibition-card,.resource-card{padding:16px}
+      .exhibition-actions a{flex:1 1 100%;justify-content:center}
+      .resource-grid{grid-template-columns:1fr}
+      .resource-card a{line-height:1.35}
+      .film-link{line-height:1.35}
+      .floating-video{top:auto;right:14px;bottom:14px;width:128px;height:128px}
+      .local-audio-toggle{top:10px;left:10px;max-width:calc(100vw - 150px);min-height:38px;padding:7px 10px;font-size:0.88rem}
+      .modal{padding:10px;align-items:flex-start;overflow:auto}
+      .modal-content{width:100%;max-height:none;margin:auto 0;grid-template-columns:1fr}
+      .modal-media{min-height:180px}
+      .modal-info{padding:18px}
+    }
+
+    @media(max-width:520px){
+      .container{padding:22px 12px}
+      nav.simple{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-top:56px}
+      nav.simple a{justify-content:center;text-align:center;font-size:0.88rem}
+      .site-title{font-size:24px}
+      .site-sub{font-size:0.96rem}
+      .header-carousel{height:88px}
+      .carousel-slide{width:150px}
+      .hero-image{min-height:180px}
+      .video-cover{width:100vw;margin-left:calc(50% - 50vw)}
+      .video-copy{padding:104px 14px 36px}
+      .video-kicker{font-size:0.72rem}
+      .video-copy h2{font-size:clamp(34px,14vw,56px)}
+      .thumb{aspect-ratio:1/1.18}
+      .caption{font-size:0.9rem}
+      .floating-video{width:112px;height:112px;right:10px;bottom:10px}
+      .local-audio-toggle span:last-child{display:none}
+      .local-audio-toggle{width:42px;height:42px;justify-content:center;padding:0}
+      footer{margin-top:46px}
+    }
+  </style>
+</head>
+<body>
+  <button class="local-audio-toggle" id="localAudioToggle" type="button" aria-pressed="false">
+    <span class="material-symbols-outlined" aria-hidden="true">volume_up</span>
+    <span>NUEVAYoL</span>
+  </button>
+  <audio id="localNuevayol" preload="auto" loop>
+    <source src="BAD BUNNY - NUEVAYoL (Video Oficial) _ DeBÍ TiRAR MáS FOToS [KU5V5WZVcVE].mp3" type="audio/mpeg">
+  </audio>
+  <aside class="floating-video" id="floatingVideo" aria-label="Vídeo flotante de YouTube">
+    <iframe src="https://www.youtube-nocookie.com/embed/ED1fL1YpPEs?start=139&controls=1&rel=0&modestbranding=1&playsinline=1" title="Vídeo flotante de YouTube" loading="lazy" referrerpolicy="origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>
+  </aside>
+
+  <div class="container">
+    <nav class="simple" aria-label="Navegación principal">
+      <a href="#obras">Obras</a>
+      <a href="#sobre">Sobre el artista</a>
+      <a href="#exposiciones">Exposiciones</a>
+      <a href="#pelicula">Película</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <section class="video-cover" aria-labelledby="video-title">
+      <div class="video-strip" id="basquiatVideoStrip" aria-hidden="true"></div>
+      <div class="video-copy">
+        <p class="video-kicker">Vídeo corto · Archivo vivo</p>
+        <h2 id="video-title">Basquiat en movimiento</h2>
+        <p>Una portada visual inspirada en el ritmo editorial de The Andy Warhol Museum: imágenes a pantalla grande, movimiento continuo y una lectura directa de la obra.</p>
+        <button class="video-control" id="videoToggle" type="button" aria-pressed="false">
+          <span class="material-symbols-outlined" aria-hidden="true">pause</span>
+          <span>Pausar vídeo</span>
+        </button>
+      </div>
+    </section>
+
+    <header class="header" role="banner">
+      <section class="header-carousel" aria-label="Carrusel de obras">
+        <div class="carousel-track" id="headerCarouselTrack"></div>
+      </section>
+
+      <div>
+        <h1 class="site-title">Jean-Michel Basquiat</h1>
+        <p class="site-sub">Homenaje editorial: selección de obras y notas esenciales.</p>
+        <p style="margin-top:18px;color:var(--muted);max-width:60ch">Esta presentación adopta una estética minimalista y editorial: fondo claro, tipografía sobria y márgenes amplios para priorizar la obra. Los acentos de color se usan con moderación para evocar la paleta de Basquiat sin recargar la interfaz.</p>
+      </div>
+
+      <figure class="hero-image" aria-hidden="true">
+        <img src="Basquiat .png" alt="Basquiat 01: imagen destacada">
+      </figure>
+    </header>
+
+    <main>
+      <section id="obras" aria-labelledby="obras-title">
+        <h2 id="obras-title" style="font-size:20px;margin:0 0 18px">Obras seleccionadas</h2>
+
+        <div class="gallery" id="artGallery" role="list"></div>
+      </section>
+
+      <section id="sobre" class="about" aria-labelledby="sobre-title">
+        <h3 id="sobre-title">Vida de Jean-Michel Basquiat</h3>
+        <div class="bio-text is-collapsed" id="bioText">
+        <p><strong>Jean-Michel Basquiat</strong> (Brooklyn, 22 de diciembre de 1960 - Nueva York, 12 de agosto de 1988) vivió solo veintisiete años, pero su biografía se lee como una condensación extrema de la cultura urbana de finales del siglo XX: familia caribeña, escuela alternativa, calle, música, escritura, pintura, fama, mercado, amistad, soledad y una inteligencia visual que convirtió la ciudad en archivo. Para entenderlo conviene evitar dos simplificaciones opuestas. No fue únicamente un grafitero absorbido por el museo, ni tampoco un genio aislado que apareció de la nada. Fue un lector voraz, un dibujante precoz, un joven de Brooklyn formado por una vida doméstica compleja y por la energía de un Nueva York en crisis, y un artista que supo hacer de la superficie pictórica un campo de batalla entre historia, cuerpo, dinero, colonialismo, deseo, música y lenguaje.</p>
+
+        <h4>1. Vida personal: familia, infancia, identidad y fragilidad</h4>
+        <p>La vida personal de Basquiat empieza en Brooklyn, dentro de una familia que ya contenía varias capas culturales. Su padre, Gerard Basquiat, procedía de Haití; su madre, Matilde Andrades, había nacido en Brooklyn en una familia puertorriqueña. Esa combinación afrocaribeña y latina no fue un detalle biográfico secundario: se convirtió en una base afectiva, lingüística y simbólica desde la que el artista aprendió a moverse entre códigos. En casa escuchó y habló distintos idiomas; creció rodeado de referencias que no encajaban del todo en la historia oficial estadounidense; y desde niño convivió con la sensación de que la identidad no era una categoría fija, sino una composición de herencias, acentos, desplazamientos y tensiones. Esa condición híbrida explica parte de su sensibilidad hacia las jerarquías raciales, la historia negra, los héroes borrados y las genealogías culturales que más tarde reaparecerían en sus pinturas.</p>
+        <p>Su madre fue decisiva en la formación inicial de su mirada. Las fuentes especializadas coinciden en subrayar que Matilde lo llevaba a museos y alentaba su curiosidad artística desde muy temprano. Esa imagen del niño que visita instituciones culturales con su madre es importante porque desmonta la idea de Basquiat como artista puramente espontáneo o ajeno a la tradición. Antes de ser leído por el mercado como una fuerza salvaje de la calle, ya había tenido contacto con salas de museo, libros, reproducciones y conversaciones familiares sobre arte. Su educación no fue académica en el sentido universitario, pero tampoco fue pobre en estímulos. Desde muy pequeño dibujaba, observaba cartoons, absorbía imágenes impresas y desarrollaba una memoria visual extraordinaria. El mito del autodidacta, en su caso, debe entenderse con cuidado: no pasó por una escuela de bellas artes convencional, pero se formó en una red intensa de museos, bibliotecas, televisión, música, prensa, calle y conversaciones.</p>
+        <p>La infancia también estuvo marcada por una experiencia física traumática. A los siete años fue atropellado por un coche y sufrió heridas internas graves. Durante la recuperación, su madre le llevó un ejemplar de <em>Gray's Anatomy</em>, libro que se convertiría en una de las referencias más citadas para entender su fascinación posterior por cráneos, mandíbulas, torsos, órganos, diagramas y esqueletos. No se trata solo de que aprendiera imágenes anatómicas; lo fundamental es que descubrió el cuerpo como una arquitectura vulnerable. En Basquiat, la cabeza rara vez es un retrato estable. Es máscara, radiografía, campo eléctrico, herida abierta, símbolo de identidad y zona de pensamiento. La anatomía que aparece en su obra no es fría ilustración médica: es cuerpo atravesado por raza, historia, violencia, música y memoria. Aquel accidente infantil no explica toda su iconografía, pero sí ofrece una clave emocional para comprender por qué el interior y el exterior del cuerpo se mezclan con tanta insistencia.</p>
+        <p>La separación de sus padres y la enfermedad mental de su madre introdujeron otra fractura profunda. Basquiat vivió parte de su adolescencia bajo la autoridad de su padre, mientras Matilde entraba y salía de instituciones psiquiátricas. Es fácil convertir ese dato en melodrama, pero resulta más útil leerlo como una experiencia de pérdida y discontinuidad. La madre que lo había conectado con el arte quedó progresivamente desplazada de la vida cotidiana. Esa ausencia no desapareció de su imaginación. En sus obras hay listas, tachaduras, repeticiones, nombres propios, sistemas de clasificación y signos de alarma que parecen luchar contra la desaparición. Basquiat vuelve una y otra vez a figuras de autoridad, genealogías, santos laicos, campeones deportivos, músicos, héroes negros y mártires. En parte, su pintura organiza una familia simbólica para alguien que conoció pronto la inestabilidad de la familia real. No conviene reducirlo a psicología doméstica, pero tampoco borrar el peso de esa vulnerabilidad inicial.</p>
+        <p>Durante la adolescencia, Basquiat desarrolló una relación conflictiva con la escuela y con el hogar. Pasó por instituciones como Saint Ann's School, Edward R. Murrow High School y City-As-School, un centro alternativo de Manhattan asociado a estudiantes creativos que no encajaban en la educación convencional. El dato escolar importa porque sitúa a Basquiat en un territorio intermedio: no era un marginal sin acceso cultural, pero tampoco un alumno domesticado por la disciplina institucional. En City-As-School encontró un ambiente más compatible con su inteligencia lateral, sus intereses gráficos y su deseo de circular por la ciudad. Al mismo tiempo, su rebeldía creció. Abandonó la escuela antes de graduarse, se distanció de su padre y empezó a vivir de manera precaria entre amigos, apartamentos temporales, calles del centro de Manhattan y ventas de objetos pintados. Esa precariedad fue real, aunque después el mercado la romantizara como parte de su leyenda.</p>
+        <p>La Nueva York que encontró no era la ciudad pulida de los relatos turísticos. Era una ciudad endeudada, sucia, violenta, musical, barata para ciertos jóvenes artistas y llena de espacios abandonados que podían convertirse en galerías improvisadas, clubes, estudios o escenarios. Basquiat se movió por el Lower East Side, SoHo, Tribeca, clubes como el Mudd Club y espacios donde convivían punk, no wave, hip hop temprano, cine underground, poesía, performance y cultura de calle. Su vida personal se mezcló con ese ecosistema. Dormía donde podía, vendía camisetas y postales pintadas, hacía amistades rápidas, discutía, seducía, observaba, escuchaba y tomaba notas. La ciudad funcionaba como escuela abierta: los carteles publicitarios, los nombres de marcas, los titulares, las sirenas, los menús baratos, las paredes escritas y las conversaciones nocturnas pasaban a formar parte de su vocabulario.</p>
+        <p>La identidad de Basquiat fue también una negociación constante con la mirada blanca del mundo del arte. Era un artista negro joven en un circuito de galerías donde la mayoría de los coleccionistas, críticos y marchantes eran blancos. Esa posición produjo deseo y desconfianza al mismo tiempo. Por un lado, buscó el reconocimiento con una ambición enorme; quería entrar en la historia de la pintura, competir con los grandes nombres, vender, aparecer, ocupar espacio. Por otro, sabía que podía ser leído de manera exótica, paternalista o reductora. Muchas entrevistas y relatos posteriores insisten en su incomodidad ante etiquetas como "primitivo" o "salvaje", términos que algunos usaron para celebrar su energía sin reconocer su sofisticación intelectual. Su vida personal estuvo atravesada por esa doble presión: el hambre de visibilidad y la sospecha de estar siendo convertido en personaje por un sistema que no entendía del todo la densidad política de su trabajo.</p>
+        <p>Sus relaciones afectivas fueron intensas y a menudo inestables. Convivió y mantuvo una relación importante con Suzanne Mallouk en los primeros años de ascenso; tuvo vínculos sentimentales con mujeres del circuito cultural neoyorquino, incluida Madonna en un momento anterior a la fama global de ella; y más tarde se relacionó con Paige Powell, figura cercana a <em>Interview</em> y al entorno de Andy Warhol. Estos vínculos no deben tratarse como anécdotas de celebridad, sino como parte de una red emocional y social que condicionó su acceso a espacios, amigos, fiestas, estudios y conversaciones. Basquiat podía ser magnético, divertido y generoso, pero también cambiante, celoso, distante o autodestructivo. Quienes lo conocieron suelen describir una mezcla de carisma, inteligencia feroz, humor seco, capacidad de trabajo y una vulnerabilidad que se intensificó cuando la fama dejó de ser promesa y se convirtió en presión diaria.</p>
+        <p>La relación con el dinero transformó su vida personal de forma brusca. En muy pocos años pasó de vender postales en restaurantes a recibir grandes sumas por cuadros que salían del estudio casi inmediatamente. Ese salto no significó estabilidad. En su caso, el dinero multiplicó posibilidades y amenazas: mejores estudios, viajes, ropa cara, cenas, drogas, taxis, hoteles, ayudantes, marchantes, pero también dependencia de compradores, paranoia, explotación y un sentimiento de vigilancia. Basquiat se hizo famoso en un momento en que el mercado del arte contemporáneo empezaba a convertirse en espectáculo mediático. La pintura joven, la escena de los ochenta, el neoexpresionismo y la cultura de celebridad se alimentaban entre sí. Basquiat entendió ese teatro y participó en él, pero también sufrió sus mecanismos. Su imagen pública creció más rápido que su capacidad de proteger una vida privada.</p>
+        <p>La adicción a la heroína aparece en casi todos los relatos sobre sus últimos años, y hay que abordarla sin convertirla en explicación total. Basquiat no fue grande porque estuviera herido; fue grande porque trabajó con una lucidez visual extraordinaria. La adicción, sin embargo, dañó su cuerpo, sus relaciones y su capacidad de sostener la presión. Después de la muerte de Warhol en 1987, muchos testimonios señalan un aumento de su aislamiento. Viajó a Hawái con intención de alejarse de las drogas, regresó a Nueva York y murió en agosto de 1988 en el loft de Great Jones Street. Tenía veintisiete años. La tentación romántica de unir juventud, exceso y muerte debe resistirse: su fallecimiento fue una pérdida concreta, no una culminación estética. Lo que queda no es la imagen del artista maldito, sino una obra que desmiente esa reducción porque está llena de investigación, estructura, lectura, memoria histórica y una voluntad feroz de supervivencia simbólica.</p>
+        <p>La vida personal de Basquiat, mirada en conjunto, revela una tensión permanente entre pertenecer y escapar. Pertenecía a Brooklyn, pero también al downtown de Manhattan; a una familia haitiana y puertorriqueña, pero también a una historia negra transatlántica más amplia; a la cultura popular, pero también al museo; a la calle, pero también al libro; a la fiesta, pero también a la soledad del estudio. Esa tensión explica por qué sus pinturas parecen hablar varios idiomas a la vez. No organizan una identidad cerrada, sino una identidad en movimiento. En ellas aparecen nombres de boxeadores, santos, músicos, esclavistas, marcas, ciudades, órganos, dientes, coronas, flechas y listas. Esas señales forman un autorretrato expandido: no un rostro, sino un sistema nervioso cultural. Basquiat convirtió su propia biografía en una máquina de lectura del mundo.</p>
+        <p class="source-links">Fuentes para este aspecto: <a href="https://www.christies.com/en/artists/jean-michel-basquiat" target="_blank" rel="noopener">Christie's: Jean-Michel Basquiat</a>, <a href="https://www.sothebys.com/en/artists/jean-michel-basquiat" target="_blank" rel="noopener">Sotheby's: Jean-Michel Basquiat Biography</a>, <a href="https://www.vanityfair.com/news/1988/11/jean-michel-basquiat" target="_blank" rel="noopener">Vanity Fair: Burning Out</a>, <a href="https://www.vanityfair.com/style/2019/07/andy-warhol-jean-michel-basquiat-friendship-book" target="_blank" rel="noopener">Vanity Fair: Warhol and Basquiat friendship</a>.</p>
+
+        <h4>2. Carrera artística: de SAMO al museo, del texto callejero a la pintura histórica</h4>
+        <p>La carrera artística de Basquiat comenzó antes de que apareciera su nombre propio. A finales de los años setenta, junto a Al Diaz, desarrolló el proyecto SAMO, una firma de frases breves, irónicas y enigmáticas que aparecían en muros del centro de Manhattan. SAMO no era grafiti en el sentido puramente territorial del tag, ni tampoco publicidad convencional; era una especie de poesía pública, una intervención verbal que se burlaba de la religión, el consumo, la política vacía y la falsa sabiduría. Aquellas frases funcionaban como pequeños manifiestos anónimos. Basquiat aprendió ahí una lección central para toda su obra: una palabra colocada en el lugar adecuado puede actuar como imagen, golpe, broma, firma, máscara y crítica. La escritura no fue un adorno posterior de sus cuadros; fue una raíz.</p>
+        <p>La escena de SAMO coincidió con un momento en que el centro de Nueva York producía nuevas formas de exhibición fuera de los museos tradicionales. Espacios alternativos, edificios abandonados y muestras colectivas permitían que artistas jóvenes circularan sin esperar la autorización de instituciones consolidadas. En 1980, <em>The Times Square Show</em> reunió a creadores ligados al grafiti, la performance, el punk, el arte conceptual y la cultura de club. En 1981, <em>New York/New Wave</em>, en PS1, dio visibilidad a Basquiat ante críticos y galeristas. Estas exposiciones fueron pasos decisivos porque trasladaron una energía callejera y nocturna a un marco expositivo. No hicieron que Basquiat dejara de ser urbano; hicieron visible que su urbanidad ya contenía pensamiento artístico. La transición al estudio no fue una domesticación automática, sino un cambio de escala y de soporte.</p>
+        <p>En 1981, la figura de Annina Nosei fue clave. La galerista le ofreció materiales y un espacio de trabajo en el sótano de su galería de SoHo. Ese estudio permitió que Basquiat pasara de objetos pintados, postales, muros y soportes encontrados a lienzos de gran formato destinados a exposición y venta. La velocidad con la que evolucionó durante ese periodo resulta asombrosa. Sus cuadros reunían óleo en barra, acrílico, collage, dibujo, tachadura, campos de color y signos que parecían llegar de libros de anatomía, enciclopedias, mapas, cómics, jazz, televisión y anuncios. En 1982 tuvo su primera exposición individual estadounidense en la Annina Nosei Gallery. Ese año suele considerarse uno de los grandes puntos de explosión de su carrera: no porque el resto de su obra sea menor, sino porque en esos meses encontró una escala, una iconografía y una seguridad pictórica que lo colocaron de golpe en el centro de la conversación internacional.</p>
+        <p>La crítica de René Ricard, especialmente el texto asociado a la idea del "niño radiante", ayudó a construir su recepción temprana. Ese reconocimiento fue ambiguo. Por un lado, abrió puertas y señaló la potencia de Basquiat frente a un público que todavía no sabía cómo leerlo. Por otro, contribuyó a una mitología de juventud genial que podía simplificar su trabajo. Lo importante es que Basquiat no dependía únicamente del entusiasmo crítico: sus obras resistían porque eran formalmente complejas. En ellas, la composición no obedecía a una perspectiva única. Funcionaban por capas, interrupciones y choques. Un cuadro podía parecer espontáneo y, al mismo tiempo, estar sostenido por una distribución precisa de pesos visuales. Las palabras podían aparecer tachadas no para desaparecer, sino para hacerse más visibles. La tachadura en Basquiat no borra: insiste.</p>
+        <p>Su lenguaje artístico se alimentó de fuentes muy amplias. La anatomía de <em>Gray's Anatomy</em>, los símbolos gráficos, el jazz, el boxeo, la historia africana, la esclavitud, la diáspora, los productos comerciales, la pintura europea, Leonardo, Picasso, Dubuffet, Twombly, Rauschenberg, la televisión, los dibujos infantiles, la poesía beat y el hip hop temprano conviven en sus superficies. Esta mezcla no debe confundirse con acumulación caótica. Basquiat trabajaba como un DJ visual antes de que la comparación con el sampleo se volviera habitual: tomaba fragmentos de culturas distintas, los cortaba, los repetía, los enfrentaba y producía una nueva sintaxis. Por eso su obra dialoga tan bien con la música. No ilustra canciones; piensa con ritmo. Las repeticiones de palabras, las listas y los silencios entre figuras pueden leerse como percusión, síncopa y respiración.</p>
+        <p>Uno de sus grandes temas fue la historia negra y la manera en que Occidente la clasifica, explota o borra. Basquiat pintó boxeadores, músicos de jazz, atletas, héroes afroamericanos y referencias a Egipto, el Caribe, la esclavitud y el colonialismo. Sus coronas no son simples logotipos decorativos. Funcionan como actos de reconocimiento: coronan a figuras históricamente negadas, pero también señalan el deseo problemático de fama. La corona en Basquiat puede ser homenaje, ironía, blasón, marca, firma y carga. En obras como <em>Hollywood Africans</em> o en las series vinculadas a atletas y músicos negros, la cultura popular aparece como escenario de gloria y estereotipo a la vez. Basquiat entendió que la celebridad negra podía ser una forma de poder, pero también una jaula administrada por industrias blancas.</p>
+        <p>El cuerpo fue otro eje de su pintura. Cabezas, dientes, mandíbulas, columnas, torsos, huesos y órganos aparecen como si el retrato moderno hubiese sido atravesado por una radiografía. En lugar de ofrecer una apariencia estable, Basquiat muestra la presión interna del sujeto. Sus cabezas de 1981 y 1982 son especialmente decisivas: no representan individuos reconocibles, sino estados de conciencia. Los ojos suelen mirar sin descanso; las bocas parecen emitir sonido o dolor; los cráneos están abiertos como mapas. La pintura se convierte en una zona donde lo psicológico, lo racial y lo histórico se mezclan. Esa insistencia en la cabeza tiene también una dimensión intelectual: Basquiat quería ser leído como pensador visual, no como productor instintivo de gestos. Sus cráneos piensan, recuerdan, acusan y resisten.</p>
+        <p>La carrera internacional avanzó con una rapidez poco común. En 1982 participó en Documenta 7 en Kassel, uno de los contextos más importantes del arte contemporáneo europeo, y con solo veintiún años fue uno de los artistas más jóvenes incluidos en esa exposición. En 1983 participó en la Whitney Biennial, otro hito institucional. Estas presencias demuestran que su entrada en la historia del arte no fue únicamente una construcción póstuma. Basquiat fue reconocido en vida por algunos de los circuitos más relevantes, aunque ese reconocimiento conviviera con prejuicios y lecturas torpes. El MoMA conserva obras suyas y registra su presencia en exposiciones vinculadas al downtown neoyorquino, el dibujo y la colección contemporánea. El Brooklyn Museum, por su parte, ha destacado sus cuadernos, mostrando que la escritura fue una parte estructural de su proceso y no un elemento secundario.</p>
+        <p>La productividad de Basquiat fue enorme. En menos de una década realizó centenares de pinturas, alrededor de mil quinientos dibujos y numerosos objetos o trabajos mixtos. Esa cantidad no se explica solo por presión comercial. Dibujaba constantemente porque pensaba dibujando. Usaba papeles, puertas, neveras, ropa, madera, lienzos montados de manera irregular y cualquier superficie disponible. Sus cuadernos revelan fragmentos de poesía, listas, juegos de palabras, observaciones personales y referencias a raza, clase, historia mundial y cultura popular. El Brooklyn Museum subrayó precisamente ese cruce entre escritura e imagen al presentar páginas de cuadernos junto a obras sobre papel y pinturas. En esas páginas se percibe que Basquiat no improvisaba desde el vacío: acumulaba material, lo recombinaba y lo convertía en una lengua propia.</p>
+        <p>En Los Ángeles, entre 1982 y 1983, encontró otro espacio de producción fundamental. Trabajó en Venice, vinculado a Larry Gagosian, y allí realizó una parte considerable de su obra. California le ofreció distancia respecto a la presión inmediata de Nueva York y un tipo distinto de luz, espacio y cultura visual. Algunas fuentes recientes han vuelto sobre ese periodo para mostrar que no fue un episodio menor, sino un laboratorio decisivo. Allí produjo obras relacionadas con madera, siluetas, figuras totémicas y superficies de gran intensidad. La carrera de Basquiat no fue solo una trayectoria neoyorquina exportada al mundo; incluyó desplazamientos a Italia, Suiza, Alemania, Japón, Los Ángeles y otros lugares donde su lenguaje se transformó al entrar en contacto con nuevos ritmos de trabajo, nuevos marchantes y nuevas expectativas.</p>
+        <p>Su relación con el mercado fue inseparable de su carrera. Desde muy pronto sus cuadros circularon con rapidez, aumentaron de precio y se convirtieron en objetos de deseo para coleccionistas. Ese éxito abrió oportunidades, pero también generó sospechas. Algunos críticos de los ochenta no supieron distinguir entre la especulación alrededor de su obra y la calidad de la obra misma. La pregunta no era solo si Basquiat era bueno, sino si el mercado había creado artificialmente su importancia. Hoy esa duda parece menos convincente porque las pinturas siguen creciendo en significado más allá de los precios. Sin embargo, el problema del mercado continúa siendo parte de su historia: Basquiat pintó dentro de una economía que quería consumirlo como novedad, y muchas de sus obras hablan precisamente de dinero, marca, prestigio, propiedad y explotación.</p>
+        <p>La colaboración con Warhol entre 1984 y 1985 abrió un capítulo discutido. Para algunos críticos de la época, las obras conjuntas parecieron una estrategia comercial; para lecturas posteriores, son un encuentro complejo entre dos lenguajes: el Pop, la reproducción mecánica y el logo en Warhol; la marca gestual, la tachadura y la intervención histórica en Basquiat. En esas piezas, Warhol solía introducir imágenes reconocibles, titulares o emblemas comerciales, y Basquiat respondía con figuras, palabras y ataques pictóricos. La palabra "defacement" resulta útil: Basquiat no solo añadía, también alteraba, contaminaba y discutía la imagen previa. Aunque la exposición conjunta recibió críticas duras y afectó la amistad, hoy esas colaboraciones permiten ver cómo ambos artistas negociaron autoridad, autoría y fama en un momento de enorme presión mediática.</p>
+        <p>Los últimos años de carrera no fueron una simple decadencia. Aunque su salud y su vida personal se deterioraron, siguió produciendo obras de gran potencia. Pinturas como <em>Riding with Death</em> se leen a menudo desde la cercanía de la muerte, pero conviene no convertir cada obra tardía en profecía. Basquiat continuaba investigando signos, soportes, economía visual y memoria histórica. La exposición póstuma del Whitney en 1992 ayudó a consolidar su lugar institucional, y desde entonces museos como Brooklyn Museum, Barbican, Fondation Louis Vuitton, Guggenheim y otros han revisado su producción desde enfoques cada vez más complejos. Hoy su carrera se entiende menos como una moda de los ochenta y más como una de las grandes contribuciones a la pintura contemporánea: una obra capaz de unir calle, archivo, cuerpo, música e historia sin perder intensidad formal.</p>
+        <p>El legado artístico de Basquiat reside en haber expandido lo que podía ser una pintura histórica a finales del siglo XX. No pintó grandes escenas académicas, pero sí produjo cuadros donde la historia entra como fragmento, error, nombre, herida, dato, grito y ritmo. No separó alta cultura y cultura popular porque entendió que esa separación era parte del problema. En sus lienzos, Leonardo puede convivir con un anuncio, un boxeador con una palabra tachada, una corona con una marca comercial, una máscara africana con un diagrama médico. Esa simultaneidad sigue siendo actual porque se parece a la manera en que recibimos información en el presente. Basquiat anticipó una sensibilidad de pantallas, samples y archivos cruzados, pero lo hizo con pintura, dibujo, materia y cuerpo. Por eso su carrera no se agota en la biografía: sigue funcionando como un método para leer el mundo.</p>
+        <p class="source-links">Fuentes para este aspecto: <a href="https://www.brooklynmuseum.org/exhibitions/basquiat_notebooks" target="_blank" rel="noopener">Brooklyn Museum: Basquiat, The Unknown Notebooks</a>, <a href="https://www.moma.org/artists/370-jean-michel-basquiat" target="_blank" rel="noopener">MoMA: Jean-Michel Basquiat</a>, <a href="https://www.sothebys.com/en/artists/jean-michel-basquiat" target="_blank" rel="noopener">Sotheby's: biography and market history</a>, <a href="https://www.christies.com/en/artists/jean-michel-basquiat" target="_blank" rel="noopener">Christie's: artist overview</a>, <a href="https://www.theguardian.com/artanddesign/2024/mar/05/jean-michel-basquiat-gagosian-los-angeles-exhibit" target="_blank" rel="noopener">The Guardian: Basquiat in California</a>.</p>
+
+        <h4>3. Relaciones con otros artistas: amistad, rivalidad, colaboración y escena</h4>
+        <p>Basquiat no puede entenderse como un artista aislado. Su obra nació en una red de amistades, rivalidades, colaboraciones, músicos, cineastas, escritores, galeristas, fotógrafos y artistas que hicieron del downtown neoyorquino una escena especialmente fértil. Esa red no fue un simple telón de fondo social; fue parte de su lenguaje. La ciudad funcionaba como una conversación continua en la que una frase en una pared podía responder a una canción, una fiesta podía convertirse en exposición, un club podía operar como galería y un retrato podía ser tanto homenaje como declaración de posición. Basquiat absorbía personas con la misma intensidad con que absorbía imágenes. Las transformaba en nombres, símbolos, dedicatorias, tensiones y mitologías privadas. Sus relaciones con otros artistas muestran cómo se construyó a sí mismo dentro de una comunidad creativa, incluso cuando su fama lo fue separando de ella.</p>
+        <p>Al Diaz fue el primer colaborador esencial. Con él desarrolló SAMO, y esa colaboración temprana le enseñó el poder de una identidad compartida. SAMO era firma, personaje, broma y crítica. Al usar un seudónimo común, Basquiat pudo desaparecer como individuo y aparecer como voz pública. La ruptura de SAMO también fue importante: cuando el proyecto terminó, la frase "SAMO is dead" marcó simbólicamente el paso hacia otra etapa. Basquiat dejaba atrás una máscara colectiva y empezaba a convertir su propio nombre en marca artística. Esa transición contiene una tensión que lo acompañaría siempre: la necesidad de comunidad y el deseo de singularidad. Con Diaz compartió la energía conceptual de la calle; después, en solitario, trasladó esa energía a soportes que el mercado podía comprar y las instituciones podían conservar.</p>
+        <p>La relación con Keith Haring fue una de las más significativas dentro de la escena de los ochenta. Ambos compartieron juventud, ciudad, velocidad, cercanía con la calle y una comprensión del signo como lenguaje público. Haring desarrolló un vocabulario gráfico más limpio, icónico y expansivo; Basquiat trabajó desde la densidad, la interrupción y la fricción histórica. No fueron artistas idénticos, pero sí paralelos en la manera de romper la frontera entre cultura urbana y espacio institucional. Haring admiró la escritura de SAMO antes de conocer plenamente a Basquiat, y más tarde ambos circularon por galerías, clubes y amistades comunes. Tras la muerte de Basquiat, Haring realizó <em>A Pile of Crowns for Jean-Michel Basquiat</em>, un homenaje que convierte la corona basquiatiana en monumento fúnebre y señal de respeto. Esa obra resume una amistad marcada por admiración, competencia y conciencia de época.</p>
+        <p>Andy Warhol ocupa un lugar todavía más complejo. Basquiat admiraba a Warhol desde joven; la historia de que intentó venderle postales o camisetas antes de ser famoso forma parte de la mitología de su aproximación al Pop. Cuando Bruno Bischofberger los puso en contacto de manera más formal en 1982, la relación se aceleró. Basquiat pintó <em>Dos Cabezas</em>, un doble retrato de ambos, poco después de uno de sus encuentros. Ese gesto fue casi una declaración: el joven artista negro que venía de la calle se colocaba al lado del icono del Pop estadounidense. Warhol, por su parte, encontró en Basquiat una energía que renovaba su contacto con la pintura manual, la juventud, el riesgo y la escena downtown. La relación fue amistad, mentoría, colaboración, intercambio de imagen y también espejo de poder.</p>
+        <p>Los archivos y diarios de Warhol, así como fotografías conservadas por su fundación, muestran una cercanía cotidiana: llamadas, comidas, viajes, sesiones de trabajo, ejercicios, fiestas, retratos cruzados y visitas familiares. Warhol fue casero de Basquiat en Great Jones Street, confidente de personas cercanas a él y compañero de una exposición conjunta que terminó siendo dolorosa. La prensa y parte de la crítica tendieron a representar la relación de manera jerárquica: Warhol como figura paterna y Basquiat como joven protegido, o Basquiat como accesorio de Warhol. Esa lectura es insuficiente. Basquiat no fue un alumno pasivo. En las colaboraciones, intervenía sobre los signos de Warhol con una violencia pictórica que discutía la neutralidad del logo y la mercancía. Warhol tampoco fue solo mentor: aprendió de la energía de Basquiat y modificó su propia práctica en contacto con él.</p>
+        <p>La exposición <em>Paintings</em> en la Tony Shafrazi Gallery, con obras conjuntas de Warhol y Basquiat, fue recibida con críticas negativas por parte de algunos sectores. El famoso cartel en el que ambos aparecían como boxeadores subrayaba la dimensión teatral del encuentro: dos artistas convertidos en espectáculo, dos marcas enfrentadas y un mercado deseoso de relato. La mala recepción afectó especialmente a Basquiat, que ya temía ser visto como dependiente de Warhol. Después de ese episodio la amistad se enfrió, y la muerte de Warhol en 1987 dejó una herida profunda. Diversos relatos señalan que Basquiat quedó muy afectado. En términos artísticos, la relación revela una pregunta central de los ochenta: cómo colaborar dentro de un sistema que transforma cualquier gesto en imagen promocional. Basquiat y Warhol intentaron responder pintando juntos, aunque el contexto no siempre supo leerlos.</p>
+        <p>Basquiat también se relacionó con artistas del grafiti y la cultura hip hop temprana, como Rammellzee, Toxic, A-One y Fab 5 Freddy. Estas conexiones son esenciales para evitar una lectura demasiado encerrada en galerías. Basquiat no abandonó sin más el mundo urbano al entrar en el circuito comercial; siguió dialogando con músicos, MCs, DJs y escritores de grafiti. Produjo el disco <em>Beat Bop</em> con Rammellzee y K-Rob, creó su portada y participó en un momento en que hip hop, arte visual y club culture todavía no estaban separados por industrias especializadas. Sus retratos de otros artistas urbanos no son documentos neutrales: son formas de inscribir una comunidad en la pintura. Al pintar o nombrar a esos compañeros, Basquiat elevaba una escena que el museo tardaría en reconocer plenamente.</p>
+        <p>La música fue una relación artística en sí misma. Basquiat formó parte de Gray, una banda experimental vinculada a la escena no wave, y mantuvo una fascinación profunda por el jazz, especialmente por figuras como Charlie Parker, Dizzy Gillespie y Miles Davis. Aunque los músicos no siempre fueran colaboradores directos, funcionaban como interlocutores imaginarios. En sus cuadros, los nombres de músicos negros aparecen como santos modernos, modelos de improvisación y resistencia. El jazz le ofrecía una estructura para pensar la pintura: tema, variación, ruptura, cita, respuesta, silencio. En lugar de representar la música de forma literal, Basquiat adoptó procedimientos musicales. Sus repeticiones de palabras, cambios bruscos de registro, espacios vacíos y golpes de color se parecen a una improvisación controlada. La relación con otros artistas, por tanto, incluye una genealogía sonora que atraviesa toda su obra.</p>
+        <p>Con Julian Schnabel, Francesco Clemente, Sandro Chia y otros pintores asociados al neoexpresionismo o a la transvanguardia compartió un momento de retorno internacional a la pintura gestual y figurativa. Sin embargo, Basquiat ocupó un lugar singular dentro de ese contexto. Mientras algunos pintores blancos eran leídos desde la recuperación de la gran tradición pictórica, Basquiat introdujo una crítica racial, colonial y urbana que alteraba los términos del debate. Su relación con esos artistas fue de proximidad en exposiciones, galerías y mercado, pero también de diferencia profunda. No pintaba simplemente porque la pintura volviera a estar de moda; pintaba porque necesitaba convertir la historia en superficie activa. Esa diferencia explica por qué su obra ha envejecido de otra manera. No depende solo del gusto neoexpresionista de los ochenta, sino de problemas políticos y culturales que siguen abiertos.</p>
+        <p>Las relaciones con galeristas también fueron relaciones creativas, aunque atravesadas por poder económico. Annina Nosei le proporcionó un primer espacio de trabajo importante; Bruno Bischofberger amplió su circulación internacional y lo conectó con Warhol; Mary Boone lo incorporó a una galería de enorme visibilidad; Larry Gagosian facilitó su etapa de Los Ángeles. Cada uno de estos vínculos abrió puertas y generó tensiones. Basquiat necesitaba materiales, estudios, compradores y exposición, pero desconfiaba de ser explotado. La historia de su carrera muestra la ambivalencia de todo artista joven que entra rápido en un mercado poderoso: los marchantes pueden cuidar, impulsar y traducir una obra hacia el mundo, pero también pueden acelerar una producción hasta volverla mercancía. Basquiat comprendió esa ambivalencia y la pintó de manera indirecta mediante referencias al dinero, la propiedad, las marcas y el prestigio.</p>
+        <p>Los críticos, fotógrafos y cineastas fueron otra parte de su red. René Ricard ayudó a construir una primera lectura influyente; Henry Geldzahler lo entrevistó; James Van Der Zee lo fotografió; Tamra Davis conservó imágenes que décadas después contribuirían a otra comprensión pública del artista; Edo Bertoglio y Glenn O'Brien lo situaron dentro de la película <em>Downtown 81</em>, que mezcla ficción, documento y escena musical. Estas mediaciones fueron fundamentales porque Basquiat entendió muy pronto que la imagen del artista también circula como obra. Posaba, se vestía, aparecía, desaparecía, actuaba como DJ, caminaba por fiestas, concedía entrevistas difíciles y a veces respondía con ironía a preguntas reductoras. Su relación con los medios fue de uso y resistencia: sabía que necesitaba visibilidad, pero no quería ser completamente definido por ella.</p>
+        <p>La amistad con Warhol y Haring suele dominar el relato, pero Basquiat formó parte de un tejido más amplio que incluía a Kenny Scharf, Debbie Harry, Madonna, David Byrne, Arto Lindsay, John Lurie, Lee Jaffe, Michael Holman, Fab 5 Freddy, Rammellzee y muchas otras figuras del cruce entre música, cine, moda y arte. Debbie Harry compró una obra temprana, y la aparición de Basquiat en el video de "Rapture" de Blondie lo colocó en una circulación pop antes de que su nombre fuera plenamente institucional. Madonna compartió con él un momento de ascenso en el downtown neoyorquino, antes de convertirse en estrella global. Estas relaciones muestran que Basquiat no pertenecía a un solo campo. Era pintor, pero también personaje de una cultura interdisciplinar en la que el arte contemporáneo empezaba a mezclarse con celebridad, videoclip, moda y música.</p>
+        <p>Sus relaciones con otros artistas estuvieron marcadas por la admiración, pero también por una fuerte conciencia competitiva. Basquiat quería medirse con Warhol, Picasso, Leonardo, Rauschenberg, Twombly, Dubuffet y con los pintores vivos que lo rodeaban. No buscaba solo pertenecer a la escena; quería vencer al olvido histórico. Esa ambición se percibe en la manera en que inscribe nombres, corrige genealogías y corona figuras. Cuando pinta músicos o atletas negros, no los trata como referencias decorativas, sino como miembros de una tradición de excelencia que debía ocupar el centro. Esa voluntad de crear linaje es una forma de relación con artistas ausentes. Basquiat conversa con muertos, con maestros, con ídolos y con rivales imaginarios. Su comunidad no se limita a quienes compartieron fiestas con él: incluye a todos los creadores que convocó en sus superficies.</p>
+        <p>La fuerza de esas relaciones se entiende mejor al observar cómo transformó la idea de colaboración. Para Basquiat, colaborar no significaba fundirse con otro hasta perder la voz. Significaba chocar, responder, tachar, añadir, intensificar. Con Warhol, la colaboración fue literalmente pictórica; con Haring, fue una conversación de signos y escena; con músicos, fue una traducción de ritmo; con grafiteros, una inscripción de comunidad; con galeristas, una negociación de acceso y poder; con críticos y fotógrafos, una batalla por la imagen pública. Todas esas relaciones alimentaron su obra y, al mismo tiempo, fueron transformadas por ella. Basquiat convirtió a sus interlocutores en parte de un mapa mayor, un mapa donde el artista negro joven no aparece como invitado tardío al museo, sino como productor central de una nueva gramática visual.</p>
+        <p>En última instancia, Basquiat se relacionó con otros artistas desde una mezcla de afecto, desconfianza, deseo de reconocimiento y necesidad de disputa. Esa mezcla lo hace profundamente moderno. No creyó en la pureza del genio solitario, pero tampoco se diluyó en colectivos. Supo que toda obra nace en conversación, aunque después deba sostener una voz propia. Su trayectoria demuestra que la escena puede impulsar a un artista, pero también devorarlo; que la amistad puede abrir caminos, pero también quedar herida por críticas, dinero y fama; que la colaboración puede ser una forma de amor y de combate. Por eso su vida relacional no es un capítulo lateral. Es una de las claves para entender el nervio de sus cuadros: superficies donde nadie habla solo, donde cada palabra responde a otra, y donde cada corona parece colocada sobre una multitud invisible.</p>
+        <p class="source-links">Fuentes para este aspecto: <a href="https://www.vanityfair.com/style/2019/07/andy-warhol-jean-michel-basquiat-friendship-book" target="_blank" rel="noopener">Vanity Fair: Andy Warhol and Jean-Michel Basquiat friendship</a>, <a href="https://www.sothebys.com/en/artists/jean-michel-basquiat" target="_blank" rel="noopener">Sotheby's: Basquiat biography</a>, <a href="https://www.christies.com/en/artists/jean-michel-basquiat" target="_blank" rel="noopener">Christie's: collaborations and legacy</a>, <a href="https://www.brooklynmuseum.org/exhibitions/basquiat_notebooks" target="_blank" rel="noopener">Brooklyn Museum: notebooks and process</a>, <a href="https://www.moma.org/artists/370-jean-michel-basquiat" target="_blank" rel="noopener">MoMA: artist record and exhibitions</a>.</p>
+        </div>
+        <button class="bio-toggle" id="bioToggle" type="button" aria-expanded="false" aria-controls="bioText">
+          <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+          <span>Leer texto completo</span>
+        </button>
+      </section>
+
+      <section id="exposiciones" class="exhibitions" aria-labelledby="exposiciones-title">
+        <h3 id="exposiciones-title">Exposiciones 2026-2027</h3>
+        <div class="exhibition-grid">
+          <article class="exhibition-card">
+            <h4>Biennale Arte 2026: In Minor Keys</h4>
+            <span class="exhibition-meta">Venecia · 9 de mayo - 22 de noviembre de 2026</span>
+            <p>61.ª Exposición Internacional de Arte de La Biennale di Venezia, una de las grandes citas mundiales de arte contemporáneo.</p>
+            <div class="exhibition-actions">
+              <a class="primary" href="https://www.labiennale.org/en/art/2026/information" target="_blank" rel="noopener">Comprar entradas</a>
+              <a href="https://www.labiennale.org/en/art/2026" target="_blank" rel="noopener">Ver exposición <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
+            </div>
+          </article>
+
+          <article class="exhibition-card">
+            <h4>Keith Haring in 3D</h4>
+            <span class="exhibition-meta">Crystal Bridges, Bentonville · 6 de junio de 2026 - 25 de enero de 2027</span>
+            <p>Primera exposición centrada en la obra tridimensional de Haring: esculturas, objetos, instalaciones, ropa, vídeo y piezas históricas.</p>
+            <div class="exhibition-actions">
+              <a class="primary" href="https://tickets.crystalbridges-themomentary.org/events" target="_blank" rel="noopener">Comprar entradas</a>
+              <a href="https://crystalbridges.org/events/keith-haring-in-3d" target="_blank" rel="noopener">Ver exposición <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
+            </div>
+          </article>
+
+          <article class="exhibition-card">
+            <h4>Moco Museum: Modern Masters</h4>
+            <span class="exhibition-meta">Ámsterdam, Barcelona y Londres · programación vigente</span>
+            <p>Selección de iconos modernos y contemporáneos con obras de Andy Warhol, Jean-Michel Basquiat, Keith Haring, Yayoi Kusama y Banksy.</p>
+            <div class="exhibition-actions">
+              <a class="primary" href="https://mocomuseum.com/tickets" target="_blank" rel="noopener">Comprar entradas</a>
+              <a href="https://mocomuseum.com" target="_blank" rel="noopener">Ver museo <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
+            </div>
+          </article>
+
+          <article class="exhibition-card">
+            <h4>documenta 16</h4>
+            <span class="exhibition-meta">Kassel · 12 de junio - 19 de septiembre de 2027</span>
+            <p>Próxima edición de documenta, dirigida por Naomi Beckwith. La venta de entradas aún no está publicada en la web oficial.</p>
+            <div class="exhibition-actions">
+              <a class="primary" href="https://documenta.de/en/visit" target="_blank" rel="noopener">Entradas / visita</a>
+              <a href="https://documenta.de/en/documenta-16" target="_blank" rel="noopener">Ver exposición <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
+            </div>
+          </article>
+
+          <article class="exhibition-card">
+            <h4>Biennale Architettura 2027</h4>
+            <span class="exhibition-meta">Venecia · 8 de mayo - 21 de noviembre de 2027</span>
+            <p>20.ª Exposición Internacional de Arquitectura, comisariada por Wang Shu y Lu Wenyu. Entradas pendientes de activación.</p>
+            <div class="exhibition-actions">
+              <a class="primary" href="https://www.labiennale.org/en/tickets" target="_blank" rel="noopener">Entradas</a>
+              <a href="https://www.labiennale.org/en/architecture/2027" target="_blank" rel="noopener">Ver exposición <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="pelicula" class="film" aria-labelledby="pelicula-title">
+        <h3 id="pelicula-title">Película</h3>
+        <p style="color:var(--muted)">Tráiler oficial de <em>Basquiat</em> (1996), dirigida por Julian Schnabel, con Jeffrey Wright como Jean-Michel Basquiat y David Bowie como Andy Warhol.</p>
+        <div class="film-frame">
+          <iframe src="https://www.youtube.com/embed/GsWZyvtX5tU?rel=0&modestbranding=1&playsinline=1" title="Basquiat (1996) - tráiler oficial" loading="lazy" referrerpolicy="origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <a class="film-link" href="https://www.youtube.com/watch?v=GsWZyvtX5tU" target="_blank" rel="noopener">Ver vídeo en YouTube <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
+      </section>
+
+      <section id="contacto" style="margin-top:36px">
+        <h3>Contacto / Créditos</h3>
+        <div class="resource-grid" aria-label="Recursos profesionales relacionados">
+          <article class="resource-card">
+            <h4>MoMA: Jean-Michel Basquiat</h4>
+            <p>Ficha institucional del Museum of Modern Art con obras de Basquiat en colección, exposiciones relacionadas y términos artísticos vinculados a su práctica.</p>
+            <a href="https://www.moma.org/artists/370-jean-michel-basquiat" target="_blank" rel="noopener">Visitar MoMA <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
+          </article>
+          <article class="resource-card">
+            <h4>Brooklyn Museum: The Unknown Notebooks</h4>
+            <p>Exposición dedicada a sus cuadernos, bocetos, poesía visual y uso del texto; muy útil para estudiar su proceso creativo más allá del lienzo.</p>
+            <a href="https://www.brooklynmuseum.org/exhibitions/basquiat_notebooks" target="_blank" rel="noopener">Ver exposición <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
+          </article>
+          <article class="resource-card">
+            <h4>Christie's: perfil del artista</h4>
+            <p>Resumen profesional sobre trayectoria, iconografía, ventas destacadas y relevancia de Basquiat dentro del mercado internacional de arte contemporáneo.</p>
+            <a href="https://www.christies.com/en/artists/jean-michel-basquiat" target="_blank" rel="noopener">Consultar Christie's <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
+          </article>
+          <article class="resource-card">
+            <h4>Sotheby's: biografía y obras</h4>
+            <p>Biografía sintética con obras, movimientos asociados, resultados de subasta y contexto sobre su paso de la escena downtown al reconocimiento global.</p>
+            <a href="https://www.sothebys.com/en/artists/jean-michel-basquiat" target="_blank" rel="noopener">Consultar Sotheby's <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
+          </article>
+          <article class="resource-card">
+            <h4>The Andy Warhol Museum</h4>
+            <p>Recurso clave para comprender el entorno de Warhol, su archivo visual y el contexto de las colaboraciones y amistad entre Warhol y Basquiat.</p>
+            <a href="https://www.warhol.org/" target="_blank" rel="noopener">Visitar museo <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
+          </article>
+          <article class="resource-card">
+            <h4>Keith Haring Foundation</h4>
+            <p>Archivo oficial sobre Keith Haring, artista cercano a Basquiat y figura esencial para entender la escena neoyorquina de arte, calle y cultura visual de los ochenta.</p>
+            <a href="https://www.haring.com/" target="_blank" rel="noopener">Ver archivo <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer></footer>
+  </div>
+
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <figure class="modal-media">
+        <img id="modalImg" alt="Imagen ampliada">
+      </figure>
+      <aside class="modal-info">
+        <h3 id="modalTitle"></h3>
+        <p class="meta" id="modalMeta"></p>
+        <p id="modalDescription"></p>
+        <p id="modalNote"></p>
+        <p><a id="modalSource" href="#" target="_blank" rel="noopener">Fuente de investigación <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span></a></p>
+      </aside>
+    </div>
+  </div>
+
+
+  <div id="basquiatCursor" class="basquiat-cursor" aria-hidden="true"></div>
+  <script>
+    const headerImages = [
+      'Basquiat .png',
+      'Basquiat 1.jpg',
+      'Basquiat 2.jpg',
+      'Basquiat 3.jpg',
+      'Basquiat 4.jpg',
+      'Basquiat 5.jpg',
+      'Basquiat 6.jpg',
+      'Basquiat 7.jpg',
+      'Basquiat 8.jpg',
+      'Basquiat 9.jpeg',
+      'Basquiat 10.jpg',
+      'Basquiat_07.jpg'
+    ];
+
+
+    const basquiatVideoStrip = document.getElementById('basquiatVideoStrip');
+    const videoToggle = document.getElementById('videoToggle');
+    if(basquiatVideoStrip){
+      [...headerImages, ...headerImages, ...headerImages].forEach((src, index)=>{
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = '';
+        img.loading = index < 12 ? 'eager' : 'lazy';
+        basquiatVideoStrip.appendChild(img);
+      });
+    }
+    videoToggle?.addEventListener('click', ()=>{
+      const paused = basquiatVideoStrip.classList.toggle('paused');
+      videoToggle.setAttribute('aria-pressed', String(paused));
+      videoToggle.querySelector('.material-symbols-outlined').textContent = paused ? 'play_arrow' : 'pause';
+      videoToggle.querySelector('span:last-child').textContent = paused ? 'Reproducir vídeo' : 'Pausar vídeo';
+    });
+
+    const floatingVideo = document.getElementById('floatingVideo');
+    floatingVideo?.addEventListener('dblclick', ()=>{
+      if(document.fullscreenElement){
+        document.exitFullscreen?.();
+        return;
+      }
+      floatingVideo.requestFullscreen?.();
+    });
+
+    const localNuevayol = document.getElementById('localNuevayol');
+    const localAudioToggle = document.getElementById('localAudioToggle');
+    localAudioToggle?.addEventListener('click', async ()=>{
+      if(localNuevayol.paused){
+        try{
+          localNuevayol.currentTime = 12;
+          await localNuevayol.play();
+        }catch(error){
+          return;
+        }
+      }else{
+        localNuevayol.pause();
+      }
+      const playing = !localNuevayol.paused;
+      localAudioToggle.setAttribute('aria-pressed', String(playing));
+      localAudioToggle.querySelector('.material-symbols-outlined').textContent = playing ? 'volume_off' : 'volume_up';
+      localAudioToggle.querySelector('span:last-child').textContent = playing ? 'Quitar sonido' : 'NUEVAYoL';
+    });
+
+    const bioText = document.getElementById('bioText');
+    const bioToggle = document.getElementById('bioToggle');
+    bioToggle?.addEventListener('click', ()=>{
+      const expanded = bioText.classList.toggle('is-expanded');
+      bioText.classList.toggle('is-collapsed', !expanded);
+      bioToggle.setAttribute('aria-expanded', String(expanded));
+      bioToggle.querySelector('.material-symbols-outlined').textContent = expanded ? 'expand_less' : 'expand_more';
+      bioToggle.querySelector('span:last-child').textContent = expanded ? 'Ocultar texto' : 'Leer texto completo';
+    });
+
+    const customCursor = document.getElementById('basquiatCursor');
+    const finePointer = window.matchMedia('(pointer:fine)').matches;
+    if(customCursor && finePointer){
+      document.body.classList.add('has-custom-cursor');
+      document.addEventListener('mousemove', e=>{
+        customCursor.style.left = `${e.clientX}px`;
+        customCursor.style.top = `${e.clientY}px`;
+        customCursor.classList.add('is-visible');
+      });
+      document.addEventListener('mousedown', ()=>customCursor.classList.add('is-active'));
+      document.addEventListener('mouseup', ()=>customCursor.classList.remove('is-active'));
+      document.addEventListener('mouseleave', ()=>customCursor.classList.remove('is-visible'));
+      document.addEventListener('mouseenter', ()=>customCursor.classList.add('is-visible'));
+    }
+    const carouselTrack = document.getElementById('headerCarouselTrack');
+    if(carouselTrack){
+      [...headerImages, ...headerImages].forEach((src, index)=>{
+        const figure = document.createElement('figure');
+        figure.className = 'carousel-slide';
+
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = `Obra de Basquiat ${index % headerImages.length + 1}`;
+        img.loading = index < headerImages.length ? 'eager' : 'lazy';
+
+        figure.appendChild(img);
+        carouselTrack.appendChild(figure);
+      });
+    }
+
+    const artworks = [
+      {
+        src:'Basquiat .png',
+        title:'Untitled (Skull)',
+        year:'1981',
+        meta:'Acrílico y óleo en barra sobre lienzo. Colección The Broad, Los Ángeles.',
+        description:'Una de las cabezas más conocidas de Basquiat. La imagen funciona como una radiografía emocional: muestra exterior e interior a la vez, entre rostro, máscara y cráneo.',
+        note:'La reproducción coincide con la obra también conocida como Skull.',
+        source:'https://en.wikipedia.org/wiki/Untitled_(Skull)'
+      },
+      {
+        src:'Basquiat 1.jpg',
+        title:'El Gran Espectáculo (The Nile)',
+        year:'1983',
+        meta:'Acrílico y óleo en barra sobre panel. También titulada Untitled (History of Black People).',
+        description:'Tríptico sobre Egipto, la diáspora africana, la esclavitud y la manera en que Occidente borra o reescribe la historia negra.',
+        note:'Fue vendida por Christie\'s en mayo de 2023 por 67,1 millones de dólares.',
+        source:'https://en.wikipedia.org/wiki/El_Gran_Espectaculo_(The_Nile)'
+      },
+      {
+        src:'Basquiat 2.jpg',
+        title:'Museum Security (Broadway Meltdown)',
+        year:'c. 1983',
+        meta:'Acrílico, óleo en barra y collage de papel sobre lienzo.',
+        description:'Obra de gran formato con una cabeza negra monumental sobre un campo de dibujos, fotocopias y signos. Conecta con el interés de Basquiat por el collage, la calle, el cine y la cultura popular.',
+        note:'La identificación se basa en la coincidencia visual con esta obra citada en catálogos y ventas.',
+        source:'https://en.wikipedia.org/wiki/List_of_paintings_by_Jean-Michel_Basquiat'
+      },
+      {
+        src:'Basquiat 3.jpg',
+        title:'Undiscovered Genius of the Mississippi Delta',
+        year:'1983',
+        meta:'Acrílico, óleo en barra y collage de papel sobre cinco lienzos unidos.',
+        description:'Pintura histórica sobre el sur de Estados Unidos, la memoria afroamericana, el Mississippi y los ecos de la esclavitud. Sus textos repetidos funcionan como ritmo visual y oral.',
+        note:'La imagen muestra un fragmento de la obra, reconocible por textos como Greenwood y Para Morir.',
+        source:'https://en.wikipedia.org/wiki/Undiscovered_Genius_of_the_Mississippi_Delta'
+      },
+      {
+        src:'Basquiat 4.jpg',
+        title:'Jean-Michel Basquiat junto a una obra',
+        year:'fotografía documental',
+        meta:'Retrato del artista, no ficha cerrada de una obra aislada.',
+        description:'La fotografía documenta a Basquiat ante una pintura con cabeza coronada, motivo central de su vocabulario visual.',
+        note:'Al no verse la obra completa ni su contexto de catálogo, se presenta como documento fotográfico.',
+        source:'https://en.wikipedia.org/wiki/Jean-Michel_Basquiat'
+      },
+      {
+        src:'Basquiat 5.jpg',
+        title:'Untitled (Skull)',
+        year:'1981',
+        meta:'Detalle o reproducción alternativa de la obra conservada en The Broad.',
+        description:'La cabeza abierta combina anatomía, máscara africana, expresionismo y tensión psicológica. Es una imagen clave para entender el motivo de la cabeza en Basquiat.',
+        note:'Misma obra que la imagen Basquiat .png, con encuadre y color distintos.',
+        source:'https://en.wikipedia.org/wiki/Untitled_(Skull)'
+      },
+      {
+        src:'Basquiat 6.jpg',
+        title:'Cabeza / retrato sin identificar',
+        year:'identificación no confirmada',
+        meta:'Imagen atribuida visualmente al universo de Basquiat.',
+        description:'Retrato frontal con rasgos anatómicos expuestos, ojos rojos y fondo claro. Resume temas frecuentes del artista: cabeza, identidad, cuerpo fragmentado y energía gestual.',
+        note:'No he encontrado una coincidencia fiable de título en las fuentes consultadas; por eso queda marcado como no confirmado.',
+        source:'https://en.wikipedia.org/wiki/Jean-Michel_Basquiat'
+      },
+      {
+        src:'Basquiat 7.jpg',
+        title:'Basquiat y Untitled (1982)',
+        year:'montaje documental',
+        meta:'Retrato fotográfico del artista junto a una reproducción de Untitled, 1982.',
+        description:'La parte derecha reproduce la pintura de cráneo azul de 1982, una de las obras más caras de Basquiat y emblema de su producción de ese año.',
+        note:'La obra de la derecha fue vendida por Sotheby\'s en 2017 por 110,5 millones de dólares.',
+        source:'https://en.wikipedia.org/wiki/Untitled_(1982_Basquiat_skull_painting)'
+      },
+      {
+        src:'Basquiat 8.jpg',
+        title:'Basquiat en el estudio',
+        year:'fotografía documental',
+        meta:'Retrato del artista rodeado de pinturas.',
+        description:'Imagen útil para contextualizar su proceso: trabajo directo, escala grande, manchas, signos, figuras y superficies de estudio como prolongación de la obra.',
+        note:'Se clasifica como fotografía documental porque no corresponde a una obra única fotografiada frontalmente.',
+        source:'https://en.wikipedia.org/wiki/Jean-Michel_Basquiat'
+      },
+      {
+        src:'Basquiat 9.jpeg',
+        title:'Untitled',
+        year:'1982',
+        meta:'Acrílico, spray y óleo en barra sobre lienzo.',
+        description:'El cráneo negro sobre azul, con rojos, amarillos y blancos, es una de las imágenes más reconocibles del artista y un hito del mercado de arte contemporáneo.',
+        note:'Vendida en Sotheby\'s en mayo de 2017 por 110,5 millones de dólares.',
+        source:'https://en.wikipedia.org/wiki/Untitled_(1982_Basquiat_skull_painting)'
+      },
+      {
+        src:'Basquiat 10.jpg',
+        title:'Ilustración homenaje a Basquiat',
+        year:'autor/fecha no identificados',
+        meta:'Imagen contemporánea con texto en neerlandés; no parece una obra original de Basquiat.',
+        description:'El cartel mezcla referencias a jazz, Nueva York, coronas, fama, dinero y poder, temas asociados a Basquiat, pero su lenguaje gráfico indica una pieza derivada u homenaje.',
+        note:'Se conserva en la galería como material visual de contexto, marcada para no confundirla con una obra original.',
+        source:'https://en.wikipedia.org/wiki/Jean-Michel_Basquiat'
+      },
+      {
+        src:'Basquiat_07.jpg',
+        title:'Riding with Death',
+        year:'1988',
+        meta:'Acrílico y crayón sobre lienzo.',
+        description:'Una de sus obras finales: una figura monta un esqueleto o caballo espectral sobre fondo azul. La imagen se lee a menudo desde la fragilidad, la muerte y el cierre de su trayectoria.',
+        note:'Identificación visual con la obra Riding with Death, realizada el año de su muerte.',
+        source:'https://en.wikipedia.org/wiki/List_of_paintings_by_Jean-Michel_Basquiat'
+      }
+    ];
+
+    const gallery = document.getElementById('artGallery');
+    if(gallery){
+      artworks.forEach((art, index)=>{
+        const article = document.createElement('article');
+        article.className = 'card';
+        article.setAttribute('role','listitem');
+
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('aria-label', `Ver ficha de ${art.title}`);
+        button.dataset.index = index;
+
+        const thumb = document.createElement('div');
+        thumb.className = 'thumb';
+
+        const img = document.createElement('img');
+        img.src = art.src;
+        img.alt = art.title;
+        img.loading = 'lazy';
+
+        const caption = document.createElement('div');
+        caption.className = 'caption';
+        caption.innerHTML = `${art.title}<small>${art.year}</small><span class="tag">Ver ficha</span>`;
+
+        thumb.appendChild(img);
+        button.appendChild(thumb);
+        button.appendChild(caption);
+        article.appendChild(button);
+        gallery.appendChild(article);
+      });
+    }
+
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalMeta = document.getElementById('modalMeta');
+    const modalDescription = document.getElementById('modalDescription');
+    const modalNote = document.getElementById('modalNote');
+    const modalSource = document.getElementById('modalSource');
+
+    function openArtwork(index){
+      const art = artworks[index];
+      if(!art) return;
+
+      modalImg.src = art.src;
+      modalImg.alt = art.title;
+      modalTitle.textContent = art.title;
+      modalMeta.textContent = `${art.year} | ${art.meta}`;
+      modalDescription.textContent = art.description;
+      modalNote.textContent = art.note;
+      modalSource.href = art.source;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+    }
+
+    function closeArtwork(){
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+      modalImg.src = '';
+    }
+
+    gallery?.addEventListener('click', e=>{
+      const button = e.target.closest('button[data-index]');
+      if(button) openArtwork(Number(button.dataset.index));
+    });
+
+    modal.addEventListener('click', e=>{
+      if(e.target === modal) closeArtwork();
+    });
+    document.addEventListener('keydown', e=>{
+      if(e.key === 'Escape') closeArtwork();
+    });
+  </script>
+
+</body>
+</html>
